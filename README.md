@@ -1,16 +1,41 @@
-# txte — TextENGINE v2.0
+# txte 0.1
 
-Консольный редактор на C и notcurses. MATRIX: code group.
+A TUI code editor written in C. Somewhere between Vim/Neovim and an IDE like VS Code.
 
-`./build/txte [файл]`. Ctrl+S — сохранить, Ctrl+O — открыть, Ctrl+Q — выход, Ctrl+E — переход к списку файлов и обратно. Мышь: файлы, код, действия справа.
+This is the first test release—there aren't many features yet, but I plan to keep developing the project.
 
-## Сборка
+## Installation
 
-Нужны компилятор C, make, pkg-config и notcurses.
-На NixOS сначала выполните `nix-shell` в каталоге проекта.
+Ubuntu / Debian:
 
-    make          # сборка
-    ./build/txte  # запуск, выход: Ctrl+Q
-    make test     # тесты буфера
-    make asan     # сборка и тесты с AddressSanitizer и UBSan
-    make clean
+```
+sudo apt install build-essential pkg-config libnotcurses-dev libnotcurses-core-dev
+make
+```
+
+Arch / Manjaro:
+
+```
+sudo pacman -S --needed base-devel notcurses
+make
+```
+
+Fedora:
+
+```
+sudo dnf install gcc make pkgconf notcurses-devel
+make
+```
+
+NixOS:
+
+```
+nix-shell --run make
+```
+
+## Usage
+
+```
+./build/txte
+./build/txte file.c
+```
